@@ -22,6 +22,7 @@ resume-url: https://drive.google.com/file/d/18BLIFSGrCnXaOWt_PFrdiPR41b6cIRl_
 
 url: https://romaad.github.io
 baseurl: /blog
+portfolio_home: /
 # your url: https://USERNAME.github.io
 
 permalink: /:title/
