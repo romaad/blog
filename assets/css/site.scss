@@ -1,0 +1,12 @@
+---
+---
+{% if site.dark-theme == "auto" %}
+    {% include style.scss %}
+    @media (prefers-color-scheme: dark) {
+        {% include style-dark.scss %}
+    }
+{% elsif site.dark-theme %}
+    {% include style-dark.scss %}
+{% else %}
+    {% include style.scss %}
+{% endif %}

@@ -57,6 +57,28 @@
     .home, .blog, .post, .page { margin-top: 0; }
     .breadcrumbs li { color: var(--journal-muted); }
 
+    .journal-page-title {
+        margin: 2.8rem 0 1.8rem;
+        font: 520 clamp(3.4rem, 6vw, 5.8rem)/1 var(--journal-serif);
+        letter-spacing: -.05em;
+        text-align: left;
+    }
+    .page.about > :is(h1, h2, p, ul) {
+        max-width: 760px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .page.about > h2 { font: 580 3.2rem/1 var(--journal-serif); }
+    .page.about > :is(p, ul) { font-size: 1.8rem; }
+
+    .footer-main {
+        color: var(--journal-muted);
+        border-color: var(--journal-rule);
+
+        &:before { border-color: var(--journal-rule); background: var(--journal-paper); box-shadow: 0 0 0 5px var(--journal-paper); }
+        .extra { color: var(--journal-muted); }
+    }
+
     .journal-header {
         display: flex;
         align-items: center;

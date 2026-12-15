@@ -1,12 +1,12 @@
 ---
 layout: page
-title: Home
+title: Romad
 portfolio: true
 permalink: /portfolio/
-heading: Romad
-subheading: Software engineer
 ---
-<section class="home-intro" aria-label="About me">
+<section class="journal-intro portfolio-intro" aria-labelledby="portfolio-title">
+    <img src="{% if site.external-image %}{{ site.picture }}{% else %}{{ site.picture | relative_url }}{% endif %}" alt="" width="84" height="84">
+    <h1 id="portfolio-title">Romad<span aria-hidden="true">.</span></h1>
     <p>I’m a systems generalist and software engineer. I’ve worked across automotive software, backend systems, networking and infrastructure.
         I’m also interested in bioinformatics research and machine learning.
     </p>
@@ -35,6 +35,6 @@ subheading: Software engineer
     <ul class="project-list" aria-labelledby="projects-heading" data-repo-list hidden></ul>
 </section>
 
-<script src="{{ '/_preview/repositories.js' | relative_url }}" type="module"></script>
+<script src="{{ '/assets/js/portfolio-repositories.js' | relative_url }}" type="module"></script>
 
 {% include github-activity.html %}
