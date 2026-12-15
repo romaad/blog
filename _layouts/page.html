@@ -1,7 +1,13 @@
 ---
 layout: default
 ---
-{% include header.html %}
+{% if page.journal or page.layout == "post" %}
+    {% include journal-header.html %}
+{% else %}
+    {% include header.html %}
+{% endif %}
+
+{% include breadcrumbs.html %}
 
 {{content}}
 

@@ -44,3 +44,30 @@
 
             &:hover
                 color: $alpha
+
+.breadcrumbs
+    margin: 1.6rem 0 2.2rem
+
+    ol
+        display: flex
+        flex-wrap: wrap
+        gap: .2rem .7rem
+        list-style: none
+        padding: 0
+        margin: 0
+
+    li
+        display: flex
+        gap: .7rem
+        max-width: 100%
+        font-size: 1.35rem
+        line-height: 1.5
+
+    a
+        color: mix($delta, $beta, 65%)
+
+    [aria-current="page"]
+        color: $gama
+
+    .breadcrumb-separator
+        color: $gama

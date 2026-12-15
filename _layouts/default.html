@@ -39,8 +39,8 @@ layout: compress
     </style>
 
 </head>
-<body>
-    <div class="wrapper-{% if site.width == "normal" %}normal{% elsif site.width == "large" %}large{% endif %}">
+<body{% if page.journal or page.layout == "post" %} class="field-notes"{% endif %}>
+    <div class="wrapper-{% if site.width == "normal" %}normal{% elsif site.width == "large" %}large{% endif %}{% if page.portfolio %} portfolio-page{% endif %}">
         {% if page.layout == "post" %}
             <div class="post">
         {% else %}

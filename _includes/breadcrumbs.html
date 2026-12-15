@@ -1,0 +1,19 @@
+{% unless page.portfolio or page.url == '/' and site.portfolio_home == nil %}
+    {% assign project_root = '/' | relative_url %}
+    {% assign blog_page = '/blog/' | relative_url %}
+    {% if site.portfolio_home %}
+        {% assign blog_page = project_root %}
+    {% endif %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="{{ site.portfolio_home | default: project_root }}">Home</a></li>
+            {% if page.layout == 'post' %}
+                <li><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="{{ blog_page }}">Blog</a></li>
+            {% endif %}
+            <li>
+                <span class="breadcrumb-separator" aria-hidden="true">›</span>
+                <span aria-current="page">{% if page.url == '/' %}Blog{% else %}{{ page.title | escape }}{% endif %}</span>
+            </li>
+        </ol>
+    </nav>
+{% endunless %}

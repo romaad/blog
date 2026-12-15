@@ -1,0 +1,25 @@
+flowchart TD
+    Browser["Home Assistant dashboard"]
+    subgraph VM["Home Assistant OS · KVM guest"]
+        HA["Home Assistant automations"]
+        Broker["Mosquitto MQTT broker"]
+        Z2M["Zigbee2MQTT"]
+        HA <-->|"Readings and commands"| Broker
+        Broker <--> Z2M
+    end
+    Browser <--> HA
+    Z2M <-->|"USB passthrough"| Stick["ZigStar Stick v4"]
+    Stick <-->|"Zigbee"| Rooms["Room sensors and radiator valves"]
+    Stick <-->|"Zigbee"| Relay["SONOFF heating switch"]
+    Relay -->|"RT heat request"| Boiler["Vaillant ecoFIT pure 830"]
+    Broker <-->|"MQTT · optional"| ebusd["ebusd · Debian host"]
+    ebusd <-->|"TCP over LAN"| Adapter["eBUS Adapter Shield C6"]
+    Adapter <-->|"eBUS"| Boiler
+    classDef controller fill:#e3edfd,stroke:#607b9f,color:#142637
+    classDef zigbee fill:#f6ead1,stroke:#927236,color:#3a2d16
+    classDef ebus fill:#dfefe5,stroke:#5a816a,color:#193928
+    classDef endpoint fill:#f2f4f6,stroke:#6a737f,color:#222f3b
+    class HA,Broker,Z2M controller
+    class Stick,Rooms,Relay zigbee
+    class ebusd,Adapter ebus
+    class Browser,Boiler endpoint

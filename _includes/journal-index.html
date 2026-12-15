@@ -1,0 +1,40 @@
+<section class="journal-intro" aria-labelledby="journal-title">
+    <h1 id="journal-title">Developer notes<span aria-hidden="true">.</span></h1>
+    <p>I’m a systems generalist and software engineer. I write about the things I build and how I run them.</p>
+</section>
+
+{% assign feature = site.posts | where: 'journal_feature', true | first %}
+{% if feature %}
+<section class="journal-feature" aria-labelledby="featured-post">
+    <a class="journal-feature-image" href="{{ feature.url | relative_url }}" aria-label="Read {{ feature.title | escape }}">
+        <img src="{{ feature.feature_image | relative_url }}" alt="{{ feature.feature_alt | escape }}" width="1472" height="703">
+    </a>
+    <div>
+        <time class="journal-date" datetime="{{ feature.date | date: '%Y-%m-%d' }}">{{ feature.date | date: '%-d %b %Y' }}</time>
+        <h2 id="featured-post">{{ feature.title | escape }}</h2>
+        <p>{{ feature.description | escape }}</p>
+        <a class="journal-read" href="{{ feature.url | relative_url }}">Read the article <span aria-hidden="true">→</span></a>
+    </div>
+</section>
+{% endif %}
+
+<section class="journal-archive" aria-labelledby="archive-title">
+    <h2 id="archive-title">All posts</h2>
+    {% if site.posts.size == 0 %}
+        <p>Nothing published yet.</p>
+    {% else %}
+        <ul>
+            {% for post in site.posts %}
+                {% unless post.hidden %}
+                    <li>
+                        <a href="{{ post.url | relative_url }}">
+                            <time class="journal-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time>
+                            <span><strong>{{ post.title | escape }}</strong>{% if post.description or post.body %}<span class="journal-summary">{{ post.description | default: post.body | escape }}</span>{% endif %}</span>
+                            <span class="journal-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                {% endunless %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>

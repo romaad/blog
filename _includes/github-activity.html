@@ -1,0 +1,26 @@
+{% assign activity = site.data.github_activity %}
+<section class="github-activity" aria-labelledby="activity-heading">
+    <h2 id="activity-heading">GitHub activity</h2>
+    <figure class="contribution-calendar">
+        <div class="contribution-grid" aria-hidden="true">
+            {% for week in activity.weeks %}
+                <div class="contribution-week">
+                    <span class="contribution-month">{{ week.month }}</span>
+                    {% for day in week.days %}
+                        <span class="contribution-cell level-{{ day[1] }}" title="{{ day[0] | date: '%e %b %Y' | strip }} · {{ day[2] }} {% if day[2] == 1 %}contribution{% else %}contributions{% endif %}"></span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+        <figcaption class="contribution-caption">
+            <span>{{ activity.total }} contributions in the year to {{ activity.updated | date: '%e %b %Y' | strip }}. <a href="https://github.com/{{ site.github }}">View on GitHub</a></span>
+            <span class="contribution-legend" aria-hidden="true">
+                <span>Less</span>
+                {% for level in (0..4) %}
+                    <span class="contribution-cell level-{{ level }}"></span>
+                {% endfor %}
+                <span>More</span>
+            </span>
+        </figcaption>
+    </figure>
+</section>

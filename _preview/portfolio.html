@@ -1,0 +1,40 @@
+---
+layout: page
+title: Home
+portfolio: true
+permalink: /portfolio/
+heading: Romad
+subheading: Software engineer
+---
+<section class="home-intro" aria-label="About me">
+    <p>I’m a systems generalist and software engineer. I’ve worked across automotive software, backend systems, networking and infrastructure.
+        I’m also interested in bioinformatics research and machine learning.
+    </p>
+</section>
+
+<section class="home-websites" aria-labelledby="websites-heading">
+    <h2 id="websites-heading">Websites</h2>
+    <ul class="project-list">
+        <li>
+            <h3><a href="https://qrchad.com/">qrchad.com</a></h3>
+            <p>Dynamic QR code generator.</p>
+        </li>
+        <li>
+            <h3><a href="https://www.shufai.net/">shufai.net</a></h3>
+            <p>Self-hosted AI video monitoring. You connect a camera, describe what to look for in plain language and get alerts when it happens.</p>
+        </li>
+    </ul>
+</section>
+
+<section class="home-projects" aria-labelledby="projects-heading" data-github-owner="{{ site.github | escape }}" data-exclude-repos="blog leetcode_lintcode" data-include-forks="domovoy">
+    <h2 id="projects-heading">Projects</h2>
+    <p data-repo-message>
+        <span role="status" data-repo-status>Loading repositories…</span>
+        <a href="https://github.com/{{ site.github | escape }}?tab=repositories">View repositories on GitHub</a>
+    </p>
+    <ul class="project-list" aria-labelledby="projects-heading" data-repo-list hidden></ul>
+</section>
+
+<script src="{{ '/_preview/repositories.js' | relative_url }}" type="module"></script>
+
+{% include github-activity.html %}

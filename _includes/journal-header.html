@@ -1,0 +1,10 @@
+<header class="journal-header">
+    {% assign blog_root = '/' | relative_url %}
+    <a class="journal-wordmark" href="{{ site.portfolio_home | default: blog_root }}">Romad<span aria-hidden="true">.</span></a>
+    <nav aria-label="Blog navigation">
+        <a href="{{ blog_root }}">Blog</a>
+        {% if site.about %}<a href="{{ '/about/' | relative_url }}">About</a>{% endif %}
+        {% if site.github %}<a href="https://github.com/{{ site.github | escape }}">GitHub</a>{% endif %}
+        {% if site.resume %}<a href="{% if site.resume-external %}{{ site.resume-url }}{% else %}{{ site.resume-url | relative_url }}{% endif %}">Résumé</a>{% endif %}
+    </nav>
+</header>

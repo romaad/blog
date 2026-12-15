@@ -1,17 +1,17 @@
 <nav class="{% if page.title == "Home" %}nav-home{% else %}nav{% endif %}">
     <ul class="list">
-        {% if page.title != "Home" %}
+        {% if page.title != "Home" or site.portfolio_home and page.portfolio != true %}
             <li class="item">
-                <a class="link" href="{{ '/' | relative_url }}">Home</a>
+                <a class="link" href="{% if site.portfolio_home %}{{ site.portfolio_home }}{% else %}{{ '/' | relative_url }}{% endif %}">Home</a>
             </li>
         {% endif %}
 
         {% if site.blog == true %}
-            {% if page.title != "Blog" %}
+            {% unless page.title == "Blog" or page.url == '/' and site.portfolio_home %}
                 <li class="item">
-                    <a class="link" href="{{ '/blog/' | relative_url }}">Blog</a>
+                    <a class="link" href="{% if site.portfolio_home %}{{ '/' | relative_url }}{% else %}{{ '/blog/' | relative_url }}{% endif %}">Blog</a>
                 </li>
-            {% endif %}
+            {% endunless %}
         {% endif %}
 
         {% if site.projects == true %}

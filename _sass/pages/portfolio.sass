@@ -1,0 +1,110 @@
+.portfolio-page .home
+    margin-top: 5rem
+
+    .header-home > .link > .selfie
+        width: 100px
+        height: 100px
+        margin-bottom: 1.4rem
+
+    .header-home > .description
+        margin-bottom: 1.5rem
+
+    .nav-home
+        margin-top: 1.2rem
+
+    a
+        color: mix($delta, $beta, 65%)
+
+    > .home-intro
+        border-top: 1px solid $epsilon
+        margin-top: 2rem
+        padding-top: 2rem
+
+    .home-intro p,
+    .project-list p
+        margin: 0
+
+    > .home-websites,
+    > .home-projects,
+    > .github-activity
+        margin-top: 3.5rem
+
+.project-list
+    list-style: none
+    padding: 0
+    margin: 0
+
+    > li
+        border-top: 1px solid $epsilon
+        padding: 1.4rem 0
+
+    > li:last-child
+        border-bottom: 1px solid $epsilon
+
+    h3
+        margin: 0 0 .4rem
+        font-size: 1.7rem
+
+    p
+        color: $gama
+
+.contribution-calendar
+    margin: 0
+
+.contribution-grid
+    display: grid
+    grid-auto-flow: column
+    grid-auto-columns: minmax(0, 1fr)
+    gap: 2px
+    padding-top: 2rem
+
+.contribution-week
+    display: grid
+    grid-auto-rows: max-content
+    gap: 2px
+    position: relative
+
+.contribution-month
+    position: absolute
+    bottom: calc(100% + 4px)
+    color: $gama
+    font-size: 1rem
+
+.contribution-cell
+    display: block
+    aspect-ratio: 1
+    border-radius: 2px
+
+    &.level-0
+        background: $epsilon
+
+    &.level-1
+        background: mix(#16803b, $omega, 45%)
+
+    &.level-2
+        background: mix(#16803b, $omega, 65%)
+
+    &.level-3
+        background: mix(#16803b, $omega, 85%)
+
+    &.level-4
+        background: #16803b
+
+.contribution-caption
+    position: static
+    display: flex
+    flex-wrap: wrap
+    justify-content: space-between
+    gap: .65rem 1.2rem
+    margin: 1rem 0 0
+    width: auto
+    text-align: left
+    font-size: 1.2rem
+
+.contribution-legend
+    display: inline-flex
+    align-items: center
+    gap: 3px
+
+    .contribution-cell
+        width: 9px

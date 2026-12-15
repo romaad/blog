@@ -6,8 +6,13 @@
 @import "base/helpers";
 
 @import "pages/home-blog-projects";
+{% if page.portfolio %}@import "pages/portfolio";{% endif %}
 @import "pages/page";
 @import "pages/post";
+{% if page.journal or page.layout == "post" %}
+$journal-font-path: "{{ '/assets/fonts/' | relative_url }}";
+@import "pages/field-notes";
+{% endif %}
 @import "pages/tags";
 
 @import "components/author";

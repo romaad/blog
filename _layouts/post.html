@@ -6,7 +6,8 @@ layout: page
     <img class="title-image" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
 {% endif %}
 
-<h1 class="title">{{ page.title }}</h1>
+<header class="journal-post-header">
+    <h1 class="title">{{ page.title }}</h1>
 
 <span class="date">
     <time datetime="{{ page.date | date:"%d-%m-%Y" }}">{{ page.date | date: "%A. %B %d, %Y" }}</time>
@@ -20,8 +21,23 @@ layout: page
         {% endfor %}
     </div>
 {% endif %}
+</header>
 
-{{content}}
+<div class="journal-article-layout">
+    <article class="journal-article">{{ content }}</article>
+    <aside class="journal-toc" hidden>
+        <button type="button" aria-expanded="false" aria-controls="article-contents">Contents <span aria-hidden="true">⌃</span></button>
+        <nav id="article-contents" aria-label="In this article">
+            <h2>In this article</h2>
+            <ul></ul>
+        </nav>
+    </aside>
+</div>
+<script src="{{ '/assets/js/post-toc.js' | relative_url }}" defer></script>
+
+{% if page.copy_yaml %}
+    <script src="{{ '/assets/js/copy-yaml.js' | relative_url }}" defer></script>
+{% endif %}
 
 {% if site.post-advance-links contains page.category %}
     <div class="blog-navigation">
