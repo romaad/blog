@@ -179,6 +179,16 @@
         .post-tags:empty { display: none; }
     }
 
+    .journal-comments {
+        width: min(760px, 100%);
+        margin: clamp(26px, 5vw, 57px) auto;
+        padding-top: 1.6rem;
+        border-top: 1px solid var(--journal-rule);
+        scroll-margin-top: 22px;
+
+        h2 { margin: 0 0 1.2rem; font: 580 3.4rem/1 var(--journal-serif); }
+    }
+
     .journal-article-layout {
         width: min(760px, 100%);
         margin-inline: auto;
