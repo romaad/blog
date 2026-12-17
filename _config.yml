@@ -30,6 +30,9 @@ permalink: /:title/
 # To enable google analytics, supply your token below
 # analytics-google: 'UA-MYANALYTICS'
 
+# Public beacon token from Cloudflare Web Analytics for romaad.github.io.
+cloudflare_analytics_token: "4e227b475e374f218ca61f66c6b8a629"
+
 # if you don't want comments in your posts, leave categories empty
 disqus:
   shortname: github # enter this from your disqus account

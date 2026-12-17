@@ -29,5 +29,9 @@ layout: compress
             {{ content }}
         </div>
     </div>
+    {% if jekyll.environment == "production" and site.cloudflare_analytics_token %}
+        {% assign beacon = site.cloudflare_analytics_token | jsonify | prepend: '{"token":' | append: '}' %}
+        <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{{ beacon | escape }}"></script>
+    {% endif %}
 </body>
 </html>
