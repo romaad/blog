@@ -238,6 +238,23 @@
             background: var(--journal-panel);
             border-color: var(--journal-rule);
         }
+        .github-excerpt {
+            margin: 1.2em 0;
+
+            figcaption {
+                font: 1.4rem/1.4 var(--journal-sans);
+                text-align: left;
+            }
+            .emgithub-file { margin: .5rem 0 0; }
+            .emgithub-file .code-area {
+                padding-top: 3rem;
+                background: var(--journal-code);
+
+                .copy-btn { display: block; }
+                pre { padding: 0; border: 0; }
+                pre code.hljs { background: var(--journal-code); }
+            }
+        }
     }
 
     .journal-toc {
