@@ -6,5 +6,6 @@
         {% if site.about %}<a href="{{ '/about/' | relative_url }}">About</a>{% endif %}
         {% if site.github %}<a href="https://github.com/{{ site.github | escape }}">GitHub</a>{% endif %}
         {% if site.resume %}<a href="{% if site.resume-external %}{{ site.resume-url }}{% else %}{{ site.resume-url | relative_url }}{% endif %}">Résumé</a>{% endif %}
+        {% if site.booking_url %}<a href="{{ site.booking_url | escape }}">Book a 30-minute call</a>{% endif %}
     </nav>
 </header>
