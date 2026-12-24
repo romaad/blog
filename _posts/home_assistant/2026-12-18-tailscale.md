@@ -7,7 +7,6 @@ copy_yaml: true
 image: /assets/images/home-assistant/green-portal.jpg
 cover:
   alt: "Rick and Morty stand beside a green portal in a school corridor"
-  caption: "Rick opens a portal from a school corridor. Tailscale is how I get back to my server when I’m away."
   episode: "Rick and Morty S3E6 · Rest and Ricklaxation"
   source: "https://knowyourmeme.com/memes/20-minutes-adventure#origin"
 ---
