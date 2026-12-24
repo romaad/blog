@@ -4,6 +4,12 @@ date: 2026-12-18
 body: Reaching Home Assistant, SSH and Domovoy when I’m away from home
 description: How I use Tailscale to reach my Debian server, Home Assistant VM and Domovoy dashboard remotely.
 copy_yaml: true
+image: /assets/images/home-assistant/green-portal.jpg
+cover:
+  alt: "Rick and Morty stand beside a green portal in a school corridor"
+  caption: "Rick opens a portal from a school corridor. Tailscale is how I get back to my server when I’m away."
+  episode: "Rick and Morty S3E6 · Rest and Ricklaxation"
+  source: "https://knowyourmeme.com/memes/20-minutes-adventure#origin"
 ---
 
 In [part 3]({{ '/domovoy/' | relative_url }}) I moved the heating rules into Domovoy. There’s one bit I skipped. If I’m out of the house, how do I get to the dashboard on my phone to turn the heating up? Same question for SSH if I need to fix something on the server. I use Tailscale for remote access so I can reach them without forwarding ports on the router. At home I want my phone to connect directly over Wi-Fi, with Tailscale off.
@@ -122,7 +128,7 @@ The same DuckDNS account can prove to Let’s Encrypt that I control the name. T
 
 ### Issue the Home Assistant certificate
 
-I run lego on Debian to request a certificate for `ha-lan.home-example.duckdns.org`. Lego uses the token file to publish the TXT challenge. It saves the certificate chain and key in `~/.config/duckdns/acme/certificates/`. I use the same job for a second certificate for Frigate, which I’ll mount in part 5. The job requests the two names in sequence because DuckDNS shares one TXT value across names under a registration. [Lego’s DuckDNS provider](https://go-acme.github.io/lego/dns/duckdns/) · [DuckDNS TXT records](https://www.duckdns.org/spec.jsp)
+I run lego on Debian to request a certificate for `ha-lan.home-example.duckdns.org`. Lego uses the token file to publish the TXT challenge. It saves the certificate chain and key in `~/.config/duckdns/acme/certificates/`. I use the same job for a second certificate for Frigate, which I mount in [part 5]({{ '/cameras/#opening-frigate-over-https' | relative_url }}). The job requests the two names in sequence because DuckDNS shares one TXT value across names under a registration. [Lego’s DuckDNS provider](https://go-acme.github.io/lego/dns/duckdns/) · [DuckDNS TXT records](https://www.duckdns.org/spec.jsp)
 
 ```sh
 name=ha-lan.home-example.duckdns.org

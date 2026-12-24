@@ -2,7 +2,7 @@
 layout: page
 ---
 
-{% if page.image and page.headerImage %}
+{% if page.image and page.headerImage and page.cover == nil %}
     <img class="title-image" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
 {% endif %}
 
@@ -21,6 +21,16 @@ layout: page
             <a class="item" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>
         {% endfor %}
     </div>
+{% endif %}
+
+{% if page.image and page.cover %}
+    <figure class="journal-post-cover">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.cover.alt | escape }}" width="1280" height="720">
+        <figcaption>
+            {{ page.cover.caption | escape }}
+            <a href="{{ page.cover.source | escape }}">{{ page.cover.episode | escape }}</a>
+        </figcaption>
+    </figure>
 {% endif %}
 </header>
 

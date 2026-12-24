@@ -179,6 +179,29 @@
         .post-tags:empty { display: none; }
     }
 
+    .journal-post-cover {
+        width: min(760px, 100%);
+        margin: clamp(18px, 3vw, 30px) auto 0;
+        text-align: left;
+
+        img {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border: 1px solid var(--journal-rule);
+        }
+
+        figcaption {
+            position: static;
+            margin-top: .75rem;
+            color: var(--journal-muted);
+            font: 1.35rem/1.5 var(--journal-sans);
+            text-align: left;
+        }
+    }
+
     .journal-comments {
         width: min(760px, 100%);
         margin: clamp(26px, 5vw, 57px) auto;
