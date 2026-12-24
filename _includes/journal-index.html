@@ -2,16 +2,30 @@
     <h1 id="journal-title">Blog</h1>
 </section>
 
-{% assign feature = site.posts | where: 'journal_feature', true | first %}
+{% assign feature = nil %}
+{% for post in site.posts %}
+    {% unless post.hidden %}
+        {% assign feature = post %}
+        {% break %}
+    {% endunless %}
+{% endfor %}
 {% if feature %}
+{% assign feature_summary = feature.description | default: feature.body %}
 <section class="journal-feature" aria-labelledby="featured-post">
-    <a class="journal-feature-image" href="{{ feature.url | relative_url }}" aria-label="Read {{ feature.title | escape }}">
-        <img src="{{ feature.feature_image | relative_url }}" alt="{{ feature.feature_alt | escape }}" width="1472" height="703">
-    </a>
+    {% if feature.image %}
+        <figure class="journal-feature-image">
+            <a href="{{ feature.url | relative_url }}" aria-label="Read {{ feature.title | escape }}">
+                <img src="{{ feature.image | relative_url }}" alt="{{ feature.cover.alt | default: feature.title | escape }}" width="1280" height="720">
+            </a>
+            {% if feature.cover.episode and feature.cover.source %}
+                <figcaption><a href="{{ feature.cover.source | escape }}">{{ feature.cover.episode | escape }}</a></figcaption>
+            {% endif %}
+        </figure>
+    {% endif %}
     <div>
         <time class="journal-date" datetime="{{ feature.date | date: '%Y-%m-%d' }}">{{ feature.date | date: '%-d %b %Y' }}</time>
         <h2 id="featured-post">{{ feature.title | escape }}</h2>
-        <p>{{ feature.description | escape }}</p>
+        {% if feature_summary %}<p>{{ feature_summary | escape }}</p>{% endif %}
         <a class="journal-read" href="{{ feature.url | relative_url }}">Read the article <span aria-hidden="true">→</span></a>
     </div>
 </section>
@@ -19,7 +33,7 @@
 
 <section class="journal-archive" aria-labelledby="archive-title">
     <h2 id="archive-title">All posts</h2>
-    {% if site.posts.size == 0 %}
+    {% unless feature %}
         <p>Nothing published yet.</p>
     {% else %}
         <ul>
@@ -35,5 +49,5 @@
                 {% endunless %}
             {% endfor %}
         </ul>
-    {% endif %}
+    {% endunless %}
 </section>
